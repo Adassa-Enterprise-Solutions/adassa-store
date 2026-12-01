@@ -2,3 +2,16 @@
 /_site/nbproject/private/
 /_site/
 /Gemfile.lock
+
+# Firebase local configuration and emulator artifacts
+/.firebaserc
+/.firebase/
+/firebase-debug.log
+/firebase-debug.*.log
+/functions/.env*
+!/functions/.env.example
+/functions/node_modules/
+
+# Node.js dependencies and logs
+/node_modules/
+npm-debug.log*
