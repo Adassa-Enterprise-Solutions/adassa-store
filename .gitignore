@@ -19,3 +19,8 @@ npm-debug.log*
 # Optional, machine-local Firebase Agent Skills
 /.agents/
 /skills-lock.json
+
+# eBay Browse API proof of concept - local credentials
+/tools/ebay-browse-poc/.env
+/tools/ebay-browse-poc/.env.*
+!/tools/ebay-browse-poc/.env.example
