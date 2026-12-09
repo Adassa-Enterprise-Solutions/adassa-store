@@ -1,72 +1,77 @@
+
 <header>
-
     <nav class="navbar navbar-expand-lg navbar-light bg-transparent custom-navbar container">
-        <a class="navbar-brand" href="/">
-            <img src="/assets/media/logo.svg" 
-                 width="30" height="30"
-                 class="d-inline-block align-top ml-4 mr-2" 
-                 alt="Adassa">
 
-            <span class="font-size-1-5em">
+        <a class="navbar-brand adassa-navbar-brand" href="/">
+            <img src="/assets/media/logo.svg"
+                 width="30"
+                 height="30"
+                 alt="ADASSA"
+                 class="adassa-brand-logo">
+
+            <span class="adassa-brand-text">
                 Adassa Store
             </span>
         </a>
-        <button class="navbar-toggler mr-4" type="button" 
-                data-toggle="collapse" data-target="#navbarSupportedContent" 
-                aria-controls="navbarSupportedContent" aria-expanded="false" 
+
+        <form id="productSearchForm"
+              class="adassa-search-form"
+              action="/"
+              method="get"
+              role="search">
+
+            <label class="sr-only" for="productSearchInput">
+                Search products
+            </label>
+
+            <input
+                id="productSearchInput"
+                name="q"
+                type="search"
+                class="form-control"
+                placeholder="Search products..."
+                maxlength="100"
+                required
+                autocomplete="off">
+
+            <button type="submit"
+                    class="btn adassa-search-button"
+                    aria-label="Search products">
+                <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
+        </form>
+
+        <button class="navbar-toggler mr-2"
+                type="button"
+                data-toggle="collapse"
+                data-target="#navbarSupportedContent"
+                aria-controls="navbarSupportedContent"
+                aria-expanded="false"
                 aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse mr-4  ml-4" 
+        <div class="collapse navbar-collapse adassa-navbar-links"
              id="navbarSupportedContent">
 
             <hr/>
 
             <ul class="navbar-nav ml-auto">
 
-                <li class="nav-item font-size-1-5em  mr-4">
+                <li class="nav-item font-size-1-5em mr-4">
                     <a class="nav-link" href="/about">About</a>
                 </li>
 
-                <li class="nav-item dropdown font-size-1-5em mr-4">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
-                        Products
-                    </a>
-                    <div class="dropdown-menu" style="border: 0;">
-                        <a class="dropdown-item font-size-1-5em" href="/sections/fish">
-                            Fish
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item font-size-1-5em" href="/sections/fish-care">
-                            Fish Care
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item font-size-1-5em" href="/sections/fish-food">
-                            Fish Food
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item font-size-1-5em" href="/sections/filtration">
-                            Filtration
-                        </a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item font-size-1-5em" href="/sections/">
-                            All products
-                        </a>
-                    </div>
-                </li>
-
-                <li class="nav-item font-size-1-5em  mr-4">
+                <li class="nav-item font-size-1-5em mr-4">
                     <a class="nav-link" href="/blog">Blog</a>
                 </li>
 
                 <li class="nav-item font-size-1-5em">
                     <a class="nav-link" href="/contact">Contact</a>
-                </li>  
+                </li>
 
             </ul>
-
         </div>
     </nav>
-
 </header>
