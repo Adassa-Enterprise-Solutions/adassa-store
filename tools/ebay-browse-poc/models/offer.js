@@ -1,3 +1,7 @@
+import {
+omitUndefinedProperties
+        } from "../utils/omit-undefined-properties.js";
+
 export function createOffer( {
 id,
         productId,
@@ -12,9 +16,35 @@ id,
         shipping = [],
         seller = null,
         providerData = {},
+        ownership = null,
         lastUpdated = new Date().toISOString()
         }) {
-    return {
+    const validAvailability =
+            availability &&
+            typeof availability === "object" &&
+            !Array.isArray(availability)
+            ? availability
+            : {};
+
+    const validSeller =
+            seller &&
+            typeof seller === "object" &&
+            !Array.isArray(seller)
+            ? seller
+            : null;
+
+    const validShipping = Array.isArray(shipping)
+            ? shipping
+            : [];
+
+    const validProviderData =
+            providerData &&
+            typeof providerData === "object" &&
+            !Array.isArray(providerData)
+            ? providerData
+            : {};
+
+    return omitUndefinedProperties({
         schemaVersion: "1.0",
         id,
         productId,
@@ -24,21 +54,15 @@ id,
         marketplace,
         price,
         availability: {
-            status: availability?.status ?? "unknown",
-            quantity: availability?.quantity ?? null
+            status: validAvailability.status ?? "unknown",
+            quantity: validAvailability.quantity ?? null
         },
         condition,
         purchaseUrl,
-        shipping: Array.isArray(shipping)
-                ? [...shipping]
-                : [],
-        seller,
-        providerData:
-                providerData &&
-                typeof providerData === "object" &&
-                !Array.isArray(providerData)
-                ? structuredClone(providerData)
-                : {},
+        shipping: validShipping,
+        seller: validSeller,
+        providerData: validProviderData,
+        ownership,
         lastUpdated
-    };
+    });
 }

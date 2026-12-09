@@ -9,6 +9,15 @@ const isObject = value =>
             typeof value === "object" &&
             !Array.isArray(value);
 
+const isValidOwnership = ownership =>
+    ownership === null ||
+            (
+                    isObject(ownership) &&
+                    isNonEmptyString(ownership.ownerId) &&
+                    ["platform", "merchant"].includes(ownership.ownerType) &&
+                    Object.keys(ownership).length === 2
+                    );
+
 const isValidImagePath = value => {
     if (!isNonEmptyString(value)) {
         return false;
@@ -231,6 +240,10 @@ export function validateProduct(product) {
                         );
             }
         }
+    }
+
+    if (!isValidOwnership(product.ownership)) {
+        errors.push("Product ownership has an invalid structure.");
     }
 
     if (!VALID_STATUSES.includes(product.status)) {

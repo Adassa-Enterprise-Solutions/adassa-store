@@ -1,17 +1,22 @@
+
 {
-  "name": "ebay-browse-poc",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "node --test",
-    "start": "node index.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "dependencies": {
-    "dotenv": "^18.0.10"
-  }
+    "name": "ebay-browse-poc",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "node --test",
+        "test:firestore": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 GCLOUD_PROJECT=demo-adassa-store-firestore-test node --test integration/firestore-emulator.integration.js",
+        "start": "node index.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "dependencies": {
+        "dotenv": "^18.0.10"
+    },
+    "devDependencies": {
+        "firebase-admin": "^14.5.1"
+    }
 }

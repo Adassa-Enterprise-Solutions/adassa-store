@@ -1,11 +1,19 @@
 
 const isNonEmptyString = value =>
     typeof value === "string" && value.trim().length > 0;
-
 const isObject = value =>
     value !== null &&
             typeof value === "object" &&
             !Array.isArray(value);
+
+const isValidOwnership = ownership =>
+    ownership === null ||
+            (
+                    isObject(ownership) &&
+                    isNonEmptyString(ownership.ownerId) &&
+                    ["platform", "merchant"].includes(ownership.ownerType) &&
+                    Object.keys(ownership).length === 2
+                    );
 
 const isValidIsoDateTime = value => {
     if (!isNonEmptyString(value)) {
@@ -253,10 +261,29 @@ export function validateOffer(offer) {
             !isObject(offer.seller)
             ) {
         errors.push("Offer seller must be an object or null.");
+    } else if (isObject(offer.seller)) {
+        if (!isNonEmptyString(offer.seller.id)) {
+            errors.push("Offer seller id must be a non-empty string.");
+        }
+
+        for (const field of ["name", "location"]) {
+            if (
+                    offer.seller[field] !== null &&
+                    !isNonEmptyString(offer.seller[field])
+                    ) {
+                errors.push(
+                        `Offer seller ${field} must be a non-empty string or null.`
+                        );
+            }
+        }
     }
 
     if (!isObject(offer.providerData)) {
         errors.push("Provider data must be an object.");
+    }
+
+    if (!isValidOwnership(offer.ownership)) {
+        errors.push("Offer ownership has an invalid structure.");
     }
 
     if (!isValidIsoDateTime(offer.lastUpdated)) {

@@ -1,0 +1,18 @@
+# Environment secrets
+.env
+.env.*
+
+# Allow the example environment file
+!.env.example
+
+# Firebase Emulator data and debug logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Dependencies
+node_modules/
+
+# Temporary files
+*.tmp
+*.log

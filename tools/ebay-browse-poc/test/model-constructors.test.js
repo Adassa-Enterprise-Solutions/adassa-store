@@ -1,3 +1,4 @@
+
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -143,4 +144,98 @@ test("copies Offer collections instead of sharing references", () => {
 
     assert.equal(offer.shipping.length, 1);
     assert.equal(offer.providerData.ebay.itemId, "12345");
+});
+
+test("normalizes invalid Offer availability values", () => {
+    const invalidValues = [
+        [],
+        "in_stock",
+        123,
+        true
+    ];
+
+    for (const availability of invalidValues) {
+        const offer = createOffer({
+            id: "offer-invalid-availability",
+            productId: "product-1",
+            provider: "fish-farm",
+            offerType: "direct",
+            availability
+        });
+        assert.deepEqual(offer.availability, {
+            status: "unknown",
+            quantity: null
+        });
+    }
+});
+
+test("normalizes invalid Offer seller values", () => {
+    const invalidValues = [
+        [],
+        "seller-name",
+        123,
+        true
+    ];
+
+    for (const seller of invalidValues) {
+        const offer = createOffer({
+            id: "offer-invalid-seller",
+            productId: "product-1",
+            provider: "ebay",
+            offerType: "affiliate",
+            seller
+        });
+        assert.equal(offer.seller, null);
+    }
+});
+
+test("deeply copies nested Offer shipping entries", () => {
+    const shipping = [
+        {
+            service: "Standard",
+            cost: {
+                value: 5,
+                currency: "USD"
+            }
+        }
+    ];
+
+    const offer = createOffer({
+        id: "offer-shipping-copy",
+        productId: "product-1",
+        provider: "ebay",
+        offerType: "affiliate",
+        shipping
+    });
+
+    shipping[0].cost.value = 99;
+    shipping[0].service = "Express";
+
+    assert.equal(offer.shipping[0].service, "Standard");
+    assert.equal(offer.shipping[0].cost.value, 5);
+});
+
+test("deeply copies valid Offer seller objects", () => {
+    const seller = {
+        id: "seller-1",
+        name: "Example Seller",
+        location: {
+            city: "Kingston",
+            country: "Jamaica"
+        }
+    };
+
+    const offer = createOffer({
+        id: "offer-seller-copy",
+        productId: "product-1",
+        provider: "ebay",
+        offerType: "affiliate",
+        seller
+    });
+
+    seller.name = "Changed Seller";
+    seller.location.city = "Montego Bay";
+
+    assert.equal(offer.seller.name, "Example Seller");
+    assert.equal(offer.seller.location.city, "Kingston");
 });

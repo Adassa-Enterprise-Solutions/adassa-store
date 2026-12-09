@@ -1,3 +1,7 @@
+import {
+omitUndefinedProperties
+        } from "../utils/omit-undefined-properties.js";
+
 export function createProduct( {
 id,
         title,
@@ -8,11 +12,12 @@ id,
         category = null,
         attributes = [],
         images = {},
+        ownership = null,
         status = "draft",
         createdAt = new Date().toISOString(),
         updatedAt = new Date().toISOString()
         }) {
-    return {
+    return omitUndefinedProperties({
         schemaVersion: "1.0",
         id,
         title,
@@ -28,16 +33,17 @@ id,
         },
         category,
         attributes: Array.isArray(attributes)
-                ? [...attributes]
+                ? attributes
                 : [],
         images: {
             primary: images?.primary ?? null,
             gallery: Array.isArray(images?.gallery)
-                    ? [...images.gallery]
+                    ? images.gallery
                     : []
         },
+        ownership,
         status,
         createdAt,
         updatedAt
-    };
+    });
 }

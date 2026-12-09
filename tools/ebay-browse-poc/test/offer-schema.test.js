@@ -7,7 +7,7 @@ import { createOffer } from "../models/offer.js";
 import {
 validateOffer,
         assertOffer
-        } from "../schemas/offer-schema.js";
+} from "../schemas/offer-schema.js";
 
 const validOffer = createOffer({
     id: "dpb-farm:swordtail:direct",
@@ -28,6 +28,87 @@ const validOffer = createOffer({
 test("accepts a valid direct fish-farm offer", () => {
     assert.deepEqual(validateOffer(validOffer), []);
     assert.equal(assertOffer(validOffer), validOffer);
+});
+
+
+test("accepts a valid canonical seller", () => {
+    const offer = {
+        ...validOffer,
+        seller: {
+            id: "example-seller",
+            name: "Example Seller",
+            location: "San Jose, CA, US"
+        }
+    };
+
+    assert.deepEqual(validateOffer(offer), []);
+});
+
+test("accepts nullable canonical seller fields", () => {
+    const offer = {
+        ...validOffer,
+        seller: {
+            id: "example-seller",
+            name: null,
+            location: null
+        }
+    };
+
+    assert.deepEqual(validateOffer(offer), []);
+});
+
+test("accepts a null seller", () => {
+    const offer = {
+        ...validOffer,
+        seller: null
+    };
+
+    assert.deepEqual(validateOffer(offer), []);
+});
+
+test("rejects missing canonical seller fields", () => {
+    for (const field of ["id", "name", "location"]) {
+        const seller = {
+            id: "example-seller",
+            name: "Example Seller",
+            location: "San Jose, CA, US"
+        };
+        delete seller[field];
+
+        const offer = {
+            ...validOffer,
+            seller
+        };
+
+        assert.ok(
+                validateOffer(offer).some(error =>
+            error.includes(`Offer seller ${field}`)
+        ),
+                `Expected missing seller ${field} to be rejected`
+                );
+    }
+});
+
+test("rejects invalid canonical seller field values", () => {
+    for (const field of ["id", "name", "location"]) {
+        for (const value of ["", 123, false, {}]) {
+            const offer = {
+                ...validOffer,
+                seller: {
+                    id: "example-seller",
+                    name: "Example Seller",
+                    location: "San Jose, CA, US",
+                    [field]: value
+                }
+            };
+            assert.ok(
+                    validateOffer(offer).some(error =>
+                error.includes(`Offer seller ${field}`)
+            ),
+                    `Expected invalid seller ${field} value to be rejected`
+                    );
+        }
+    }
 });
 
 test("accepts an affiliate offer without a known price", () => {
