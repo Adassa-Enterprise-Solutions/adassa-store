@@ -1,68 +1,49 @@
 ---
-layout: home-layout-carousel
-title: Adassa Store - All your personal and business needs
-description: Welcome to the home of Adassa Store where you can find a product or service to meet your personal and business needs.
-last_modified_at: 2025-05-03
+layout: home-layout
+title: Adassa Store - Search Products
+description: Discover products from international and local marketplaces with Adassa Store.
+last_modified_at: 2026-12-09
 ---
 
-<section>
-    <div class="hero">
-        <h1>
-            Welcome!
-        </h1>
+<section class="product-search-section">
+    <div class="product-search-heading">
+        <h1>Find Products</h1>
         <p>
-            Find everything you need for your freshwater aquariums and ponds — from 
-            beginner kits to expert supplies. Dive into our carefully curated collection!
+            Search for products from marketplaces in Jamaica and around the world.
         </p>
     </div>
-</section>
 
-<section>
-    <div class="featured-products">
-        <h1>
-            Featured Products
-        </h1> 
-    </div>
-    <div class="products">
-        {% for product in site.data.products %}
-        {% if product.name contains 'Fish Food' or product.categories contains 'Fish Food' %}
-        <div class="centred">
+    <div id="recentProductSearch"
+         class="recent-product-search"
+         aria-live="polite"
+         aria-busy="false">
 
-            <h2 class="title">
-                <a href="{{product.link}}">{{product.name}}</a>
-            </h2>
-
-            <a href="{{product.link}}">
-                <img class="img-fluid mb-3 post-feature-image" 
-                     alt="{{product.name}}"
-                     src="{{product.image}}">
-            </a>
-
-            <div class="action centred">
-                <a href="{{ product.link }}" class="btn">Buy</a>
-            </div>
-
+        <div class="search-results-heading">
+            <h2>Recent Product Search</h2>
         </div>
-        {% endif %}
-        {% endfor %}                
-    </div>          
+
+        <p id="productSearchStatus" class="search-status">
+            Enter a product name in the search bar above to get started.
+        </p>
+
+        <div id="productSearchResults" class="product-search-results"></div>
+    </div>
 </section>
 
 <section>
     <div class="recent-articles">
-        <h1>
-            Recent Articles
-        </h1>  
+        <h1>Recent Articles</h1>
+
         {% for post in site.posts limit:3 %}
         <p>
             <a href="{{ post.url }}">{{ post.title }}</a>
         </p>
+
         <p id="post-date">
             Posted on {{ post.date | date_to_string }}
         </p>
-        <p>
-            {{ post.description }}
-        </p>
+
+        <p>{{ post.description }}</p>
         <hr/>
         {% endfor %}
     </div>

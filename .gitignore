@@ -24,3 +24,5 @@ npm-debug.log*
 /tools/ebay-browse-poc/.env
 /tools/ebay-browse-poc/.env.*
 !/tools/ebay-browse-poc/.env.example
+
+/functions/.secret.local
