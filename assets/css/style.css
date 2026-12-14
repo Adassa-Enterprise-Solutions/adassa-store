@@ -738,6 +738,19 @@ footer .bi-youtube {
     border-radius: 6px;
 }
 
+.product-search-card-image a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.product-search-card-image a:focus-visible {
+    outline: 2px solid var(--theme-color);
+    outline-offset: -2px;
+}
+
 .product-search-card-image img {
     width: 100%;
     height: 100%;
@@ -788,6 +801,10 @@ footer .bi-youtube {
 
     .adassa-navbar-links {
         flex-basis: 100%;
+    }
+
+    .adassa-navbar-links .navbar-nav {
+        padding-left: 1rem;
     }
 }
 
