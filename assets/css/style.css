@@ -776,7 +776,7 @@ footer .bi-youtube {
     margin: 1rem 0;
     font-size: 1.9rem;
     font-weight: 700;
-    color: var(--theme-color);
+    color: var(--theme-text);
 }
 
 .product-search-card .product-buy {
