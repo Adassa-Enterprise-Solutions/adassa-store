@@ -162,6 +162,10 @@ function createProductCard(pair) {
     const card = document.createElement("article");
     card.className = "product-search-card";
 
+    const purchaseUrl = getSafeEbayPurchaseUrl(
+            offer.purchaseUrl
+            );
+
     const imageUrl = getSafeUrl(
             product.images?.primary,
             true
@@ -177,7 +181,22 @@ function createProductCard(pair) {
         image.loading = "lazy";
         image.referrerPolicy = "no-referrer";
 
-        imageContainer.appendChild(image);
+        if (purchaseUrl) {
+            const imageLink = document.createElement("a");
+            imageLink.href = purchaseUrl;
+            imageLink.target = "_blank";
+            imageLink.rel = "noopener noreferrer sponsored";
+            imageLink.setAttribute(
+                    "aria-label",
+                    `View ${product.title || "product"} on eBay`
+                    );
+
+            imageLink.appendChild(image);
+            imageContainer.appendChild(imageLink);
+        } else {
+            imageContainer.appendChild(image);
+        }
+
         card.appendChild(imageContainer);
     }
 
@@ -248,10 +267,6 @@ function createProductCard(pair) {
                         )
                 );
     }
-
-    const purchaseUrl = getSafeEbayPurchaseUrl(
-            offer.purchaseUrl
-            );
 
     if (purchaseUrl) {
         const action = document.createElement("div");
