@@ -53,9 +53,21 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
     const request = event.request;
 
+    const url = new URL(request.url);
+
     if (
         request.method !== 'GET' ||
-        new URL(request.url).origin !== self.location.origin
+        url.origin !== self.location.origin
+    ) {
+        return;
+    }
+
+    // Account and authentication resources must never be cached.
+    if (
+        url.pathname === '/account' ||
+        url.pathname.startsWith('/account/') ||
+        url.pathname.startsWith('/assets/js/firebase/') ||
+        url.pathname.startsWith('/assets/css/account.css')
     ) {
         return;
     }
@@ -83,6 +95,22 @@ self.addEventListener('fetch', event => {
                 }
 
                 if (request.mode === 'navigate') {
+                    if (
+                        url.pathname === '/account' ||
+                        url.pathname.startsWith('/account/')
+                    ) {
+                        return new Response(
+                            'Account access requires an online connection.',
+                            {
+                                status: 503,
+                                headers: {
+                                    'Content-Type': 'text/plain; charset=utf-8',
+                                    'Cache-Control': 'no-store'
+                                }
+                            }
+                        );
+                    }
+
                     return await caches.match('/index.html') ||
                         await caches.match('/');
                 }

@@ -1,0 +1,39 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /users/{uid}/searchHistory/{searchId} {
+
+      function isOwner() {
+        return request.auth != null
+          && request.auth.uid == uid
+          && request.auth.token.email_verified == true;
+      }
+
+      function validSearch() {
+        return request.resource.data.keys().hasAll([
+          'query',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'query',
+          'createdAt'
+        ])
+        && request.resource.data.query is string
+        && request.resource.data.query.size() > 0
+        && request.resource.data.query.size() <= 100
+        && request.resource.data.createdAt == request.time;
+      }
+
+      allow get, list: if isOwner();
+      allow create: if isOwner() && validSearch();
+      allow update: if false;
+      allow delete: if isOwner();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,208 @@
+---
+layout: default-layout
+title: My Account - ADASSA Store
+description: Sign in or create your ADASSA Store account.
+permalink: /account/
+---
+
+<section class="account-page container">
+    <div class="account-card">
+
+        <div class="account-heading">
+            <h1>My ADASSA Account</h1>
+            <p>Sign in or create an account to access your Store services.</p>
+        </div>
+
+        <div id="accountStatus"
+             class="account-status"
+             role="status"
+             aria-live="polite"
+             hidden></div>
+
+        <section id="signedOutView">
+
+            <div id="signInPanel">
+                <h2>Sign In</h2>
+
+                <form id="signInForm">
+                    <div class="form-group">
+                        <label for="signInEmail">Email address</label>
+                        <input id="signInEmail"
+                               type="email"
+                               class="form-control"
+                               autocomplete="email"
+                               maxlength="254"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signInPassword">Password</label>
+                        <input id="signInPassword"
+                               type="password"
+                               class="form-control"
+                               autocomplete="current-password"
+                               required>
+                    </div>
+
+                    <button id="signInButton"
+                            type="submit"
+                            class="btn btn-primary btn-block">
+                        Sign In
+                    </button>
+                </form>
+
+                <p class="account-switch">
+                    <button type="button" id="showRegister">
+                        Create an account
+                    </button>
+                </p>
+
+                <p class="account-switch">
+                    <button type="button" id="showReset">
+                        Forgot your password?
+                    </button>
+                </p>
+            </div>
+
+            <div id="registerPanel" hidden>
+                <h2>Create Account</h2>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Full name</label>
+                        <input id="registerName"
+                               type="text"
+                               class="form-control"
+                               autocomplete="name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Email address</label>
+                        <input id="registerEmail"
+                               type="email"
+                               class="form-control"
+                               autocomplete="email"
+                               maxlength="254"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input id="registerPassword"
+                               type="password"
+                               class="form-control"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+                        <small class="form-text text-muted">
+                            Use at least 8 characters.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm password</label>
+                        <input id="confirmPassword"
+                               type="password"
+                               class="form-control"
+                               autocomplete="new-password"
+                               minlength="8"
+                               required>
+                    </div>
+
+                    <button id="registerButton"
+                            type="submit"
+                            class="btn btn-primary btn-block">
+                        Create Account
+                    </button>
+                </form>
+
+                <p class="account-switch">
+                    Already registered?
+                    <button type="button" id="showSignIn">
+                        Sign in
+                    </button>
+                </p>
+            </div>
+
+            <div id="resetPanel" hidden>
+                <h2>Reset Password</h2>
+                <p>Enter your email address to request a password-reset link.</p>
+
+                <form id="resetForm">
+                    <div class="form-group">
+                        <label for="resetEmail">Email address</label>
+                        <input id="resetEmail"
+                               type="email"
+                               class="form-control"
+                               autocomplete="email"
+                               maxlength="254"
+                               required>
+                    </div>
+
+                    <button id="resetButton"
+                            type="submit"
+                            class="btn btn-primary btn-block">
+                        Send Reset Link
+                    </button>
+                </form>
+
+                <p class="account-switch">
+                    <button type="button" id="backToSignIn">
+                        Back to Sign In
+                    </button>
+                </p>
+            </div>
+
+        </section>
+
+        <section id="signedInView" hidden>
+            <h2>Account Information</h2>
+
+            <p>
+                Signed in as:
+                <strong id="accountName"></strong>
+            </p>
+
+            <p>
+                Email:
+                <span id="accountEmail"></span>
+            </p>
+
+            <div id="verificationPanel" hidden>
+                <h3>Verify Your Email</h3>
+                <p>
+                    Please verify your email address before using
+                    account-dependent Store features.
+                </p>
+
+                <button type="button"
+                        id="resendVerification"
+                        class="btn btn-outline-primary btn-block">
+                    Resend Verification Email
+                </button>
+
+                <button type="button"
+                        id="refreshVerification"
+                        class="btn btn-outline-secondary btn-block">
+                    I've Verified My Email
+                </button>
+            </div>
+
+            <div id="verifiedPanel" hidden>
+                <p class="account-verified">
+                    Your email address is verified.
+                </p>
+                <p>Welcome to ADASSA Store.</p>
+            </div>
+
+            <button type="button"
+                    id="signOutButton"
+                    class="btn btn-secondary btn-block">
+                Sign Out
+            </button>
+        </section>
+
+    </div>
+</section>

@@ -26,3 +26,12 @@ npm-debug.log*
 !/tools/ebay-browse-poc/.env.example
 
 /functions/.secret.local
+# Local development backups and Firebase emulator logs
+*.bak
+/firestore-debug.log
+
+# Firestore rules test dependencies
+/rules-tests/node_modules/
+
+# Temporary FUSE files
+.fuse_hidden*

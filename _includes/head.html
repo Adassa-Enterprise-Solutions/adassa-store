@@ -87,16 +87,27 @@
     <meta http-equiv="Content-Security-Policy"
           content="
           default-src 'self';
-          script-src 'self' 'nonce-{{ csp_nonce }}' https://cdn.jsdelivr.net https://accounts.google.com https://www.googletagmanager.com https://www.youtube.com https://s.ytimg.com;
+          script-src 'self' 'nonce-{{ csp_nonce }}' https://cdn.jsdelivr.net https://www.gstatic.com https://accounts.google.com https://www.googletagmanager.com https://www.youtube.com https://s.ytimg.com;
           style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com;
           font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com;
           img-src 'self' https: data:;
-          connect-src 'self' https:;
+          connect-src
+          'self'
+          https:
+          {% if jekyll.environment == "development" %}
+          http://127.0.0.1:9099
+          http://127.0.0.1:8081
+          http://127.0.0.1:5001
+          http://localhost:9099
+          http://localhost:8081
+          http://localhost:5001
+          {% endif %};
           frame-src https://www.youtube.com https://www.youtube-nocookie.com;
           object-src 'none';
           base-uri 'self';
-          frame-ancestors 'none';
+          {% unless jekyll.environment == "development" %}
           upgrade-insecure-requests;
+          {% endunless %}
           ">
     {% endif %}
     {% endif %}
@@ -128,13 +139,10 @@
           href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.asset_version }}">
     <link rel="stylesheet"
           href="{{ '/assets/css/responsive.css' | relative_url }}?v={{ site.asset_version }}">
-
-    <!-- Google Identity Services -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-
-    <!-- JWT Decode -->
-    <script src="https://cdn.jsdelivr.net/npm/jwt-decode/build/jwt-decode.min.js"></script>
-
+    {% if page.permalink == "/account/" %}
+    <link rel="stylesheet"
+          href="{{ '/assets/css/account.css' | relative_url }}?v={{ site.asset_version }}">
+    {% endif %}
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-78KB23629K"></script>
     <script nonce="{{ csp_nonce }}">
