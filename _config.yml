@@ -41,14 +41,30 @@ jekyll_admin:
   homepage: "pages"
 
 
-# Exclude development backups, logs and local secrets from the site
+
+# Exclude development files, dependencies, backups, logs and local secrets
 exclude:
+  # Jekyll defaults
+  - ".sass-cache"
+  - ".jekyll-cache"
+  - "gemfiles"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "node_modules"
+  - "vendor/bundle"
+  - "vendor/cache"
+  - "vendor/gems"
+  - "vendor/ruby"
+
+  # Development backups and logs
   - "*.bak"
   - "**/*.bak"
   - "firestore-debug.log"
   - "**/firestore-debug.log"
   - "firebase-debug.log"
   - "firebase-debug.*.log"
+
+  # Firebase development files
   - "functions/.secret.local"
   - "functions"
   - "rules-tests"
