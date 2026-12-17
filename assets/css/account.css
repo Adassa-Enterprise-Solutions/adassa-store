@@ -1,0 +1,145 @@
+
+.account-page {
+    min-height: 55vh;
+    padding: 48px 16px 64px;
+    font-size: 16px;
+}
+
+.account-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.account-heading {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.account-heading h1 {
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: darkblue;
+}
+
+.account-heading p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.account-card h2 {
+    margin-bottom: 24px;
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.account-card h3 {
+    margin-top: 24px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.account-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.account-card .form-group {
+    margin-bottom: 20px;
+}
+
+.account-card .form-control {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.account-card .btn {
+    min-height: 46px;
+    margin-top: 8px;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.account-switch {
+    margin-top: 20px;
+    margin-bottom: 0;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.account-switch button {
+    padding: 0;
+    color: #0645ad;
+    background: none;
+    border: 0;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.account-status {
+    margin-bottom: 24px;
+    padding: 14px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.account-status[data-state="error"] {
+    color: #842029;
+    background: #f8d7da;
+    border-color: #f5c2c7;
+}
+
+.account-status[data-state="success"] {
+    color: #0f5132;
+    background: #d1e7dd;
+    border-color: #badbcc;
+}
+
+.account-status[data-state="info"] {
+    color: #084298;
+    background: #cfe2ff;
+    border-color: #b6d4fe;
+}
+
+.account-card .form-text {
+    font-size: 14px;
+}
+
+.account-verified {
+    color: #146c43;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .account-page {
+        padding: 32px 16px;
+    }
+
+    .account-card {
+        padding: 24px;
+    }
+
+    .account-heading h1 {
+        font-size: 28px;
+    }
+}

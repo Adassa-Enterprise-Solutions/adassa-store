@@ -3,12 +3,35 @@
  * ADASSA STORE
  * Public eBay Product Search
  *
- * Search requests are sent to the Firebase HTTPS Function.
+ * Search requests are sent to the existing Cloud Run endpoint.
  * eBay credentials and API requests remain server-side.
+ *
+ * Firebase integration:
+ * - Authentication state monitoring
+ * - Search history for verified users
+ * - Automatic restoration of the most recent search
  */
 
-const SEARCH_ENDPOINT =
-        "https://searchproducts-57lo6o5n5q-ue.a.run.app";
+import { auth } from "./firebase/firebase.js";
+
+import {
+onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+getLatestSearch,
+        saveSearch
+        } from "./firebase/search-history.js";
+
+
+const IS_LOCAL_DEVELOPMENT = [
+    "localhost",
+    "127.0.0.1"
+].includes(window.location.hostname);
+
+const SEARCH_ENDPOINT = IS_LOCAL_DEVELOPMENT
+    ? "http://127.0.0.1:5001/adassa-store-dfdd1/us-east1/searchProducts"
+    : "https://searchproducts-57lo6o5n5q-ue.a.run.app";
 
 const SEARCH_LIMIT = 12;
 
@@ -18,6 +41,19 @@ const searchContainer = document.getElementById("recentProductSearch");
 const searchStatus = document.getElementById("productSearchStatus");
 const searchResults = document.getElementById("productSearchResults");
 
+
+// Firebase authentication state.
+
+let authenticatedUser = null;
+let restoredForUid = null;
+
+let resolveAuthReady;
+
+const authReady = new Promise(resolve => {
+    resolveAuthReady = resolve;
+});
+
+
 function setSearchStatus(message, state = "info") {
     if (!searchStatus) {
         return;
@@ -26,6 +62,7 @@ function setSearchStatus(message, state = "info") {
     searchStatus.textContent = message;
     searchStatus.dataset.state = state;
 }
+
 
 function setLoading(isLoading) {
     if (searchContainer) {
@@ -40,11 +77,13 @@ function setLoading(isLoading) {
     }
 }
 
+
 function clearSearchResults() {
     if (searchResults) {
         searchResults.replaceChildren();
     }
 }
+
 
 function createTextElement(tag, className, value) {
     const element = document.createElement(tag);
@@ -57,6 +96,7 @@ function createTextElement(tag, className, value) {
 
     return element;
 }
+
 
 /**
  * Accepts only valid HTTPS URLs.
@@ -79,8 +119,9 @@ function getSafeUrl(value, requireHttps = false) {
                 : null;
     } catch {
         return null;
-    }
 }
+}
+
 
 /**
  * Accepts only HTTPS purchase URLs hosted on ebay.com
@@ -108,6 +149,7 @@ function getSafeEbayPurchaseUrl(value) {
     }
 }
 
+
 function formatPrice(price) {
     if (
             !price ||
@@ -133,6 +175,7 @@ function formatPrice(price) {
     }
 }
 
+
 function formatShipping(shipping) {
     if (!Array.isArray(shipping) || shipping.length === 0) {
         return null;
@@ -150,6 +193,7 @@ function formatShipping(shipping) {
             ? null
             : `Shipping: ${price}`;
 }
+
 
 function createProductCard(pair) {
     const product = pair?.product;
@@ -286,6 +330,7 @@ function createProductCard(pair) {
     return card;
 }
 
+
 function displaySearchResults(data) {
     clearSearchResults();
 
@@ -321,7 +366,46 @@ function displaySearchResults(data) {
     searchResults.appendChild(fragment);
 }
 
-async function searchProducts(query) {
+
+/**
+ * Save a completed search for a verified user.
+ *
+ * Authentication must be initialized before accessing
+ * the user's Firestore search history.
+ *
+ * A history failure must never interrupt product searching.
+ */
+async function recordSearch(query) {
+    await authReady;
+
+    const user = authenticatedUser;
+
+    if (!user || !user.emailVerified) {
+        return;
+    }
+
+    try {
+        await saveSearch(user, query);
+
+    } catch (error) {
+        console.warn(
+                "ADASSA search history could not be saved:",
+                error
+                );
+    }
+}
+
+
+/**
+ * Search the existing eBay Cloud Run endpoint.
+ *
+ * saveToHistory is false when replaying a previous search.
+ */
+async function searchProducts(
+        query,
+{ saveToHistory = true } = {}
+) {
+
     const normalizedQuery = query.trim();
 
     if (!normalizedQuery) {
@@ -339,10 +423,12 @@ async function searchProducts(query) {
 
     if (!SEARCH_ENDPOINT) {
         clearSearchResults();
+
         setSearchStatus(
                 "The product search service is not connected yet. Please try again after the search service has been configured.",
                 "info"
                 );
+
         return;
     }
 
@@ -381,10 +467,17 @@ async function searchProducts(query) {
                 typeof data !== "object" ||
                 !Array.isArray(data.products)
                 ) {
-            throw new Error("The search service returned an invalid response.");
+            throw new Error(
+                    "The search service returned an invalid response."
+                    );
         }
 
         displaySearchResults(data);
+
+        // Save only completed user-initiated searches.
+        if (saveToHistory) {
+            void recordSearch(normalizedQuery);
+        }
 
     } catch (error) {
         console.error("ADASSA product search failed:", error);
@@ -398,11 +491,16 @@ async function searchProducts(query) {
 
     } finally {
         setLoading(false);
-    }
+}
 }
 
+
+/**
+ * Handle product-search form submissions.
+ */
 if (searchForm && searchInput && searchContainer) {
     searchForm.addEventListener("submit", event => {
+
         // On pages without the search results area, allow the
         // browser to navigate to the homepage with ?q=...
         if (!searchResults) {
@@ -419,6 +517,7 @@ if (searchForm && searchInput && searchContainer) {
         }
 
         const url = new URL(window.location.href);
+
         url.searchParams.set("q", query);
 
         window.history.replaceState({}, "", url);
@@ -427,12 +526,114 @@ if (searchForm && searchInput && searchContainer) {
     });
 }
 
-if (searchResults && searchInput) {
-    const parameters = new URLSearchParams(window.location.search);
-    const initialQuery = parameters.get("q");
 
-    if (initialQuery) {
-        searchInput.value = initialQuery;
-        searchProducts(initialQuery);
-    }
+/**
+ * Detect an explicitly supplied URL search parameter.
+ *
+ * An explicit parameter always takes precedence over
+ * saved search history, even when its value is empty.
+ */
+const parameters = new URLSearchParams(window.location.search);
+
+const hasExplicitQuery = parameters.has("q");
+const initialQuery = parameters.get("q");
+
+
+/**
+ * Execute an explicit URL search immediately.
+ */
+if (
+        searchResults &&
+        searchInput &&
+        hasExplicitQuery &&
+        initialQuery
+        ) {
+
+    searchInput.value = initialQuery;
+
+    searchProducts(initialQuery);
 }
+
+
+/**
+ * Monitor Firebase authentication state.
+ *
+ * Restore the latest search only when:
+ * - The user is authenticated.
+ * - The email address is verified.
+ * - The homepage search interface is available.
+ * - There is no explicit URL search parameter.
+ * - The search field is still empty.
+ *
+ * Automatic restoration never creates another history entry.
+ */
+onAuthStateChanged(
+        auth,
+        async user => {
+            authenticatedUser = user;
+
+            // Resolve the initial authentication check.
+            resolveAuthReady(user);
+
+            if (!user) {
+                restoredForUid = null;
+                return;
+            }
+
+            if (
+                    !searchResults ||
+                    !searchInput ||
+                    hasExplicitQuery ||
+                    !user.emailVerified ||
+                    restoredForUid === user.uid
+                    ) {
+                return;
+            }
+
+            // Prevent repeated restoration for the same session.
+            restoredForUid = user.uid;
+
+            try {
+                const latestSearch = await getLatestSearch(user);
+
+                // Recheck the authentication state before restoring.
+                if (
+                        !latestSearch ||
+                        !authenticatedUser ||
+                        authenticatedUser.uid !== user.uid ||
+                        !authenticatedUser.emailVerified ||
+                        searchInput.value.trim()
+                        ) {
+                    return;
+                }
+
+                searchInput.value = latestSearch;
+
+                setSearchStatus(
+                        "Restoring your most recent search...",
+                        "loading"
+                        );
+
+                await searchProducts(
+                        latestSearch,
+                        {saveToHistory: false}
+                );
+
+            } catch (error) {
+                console.warn(
+                        "ADASSA search history could not be restored:",
+                        error
+                        );
+            }
+        },
+        error => {
+            console.error(
+                    "ADASSA authentication state could not be determined:",
+                    error
+                    );
+
+            // Allow normal public product searches even if
+            // Firebase authentication initialization fails.
+            resolveAuthReady(null);
+        }
+);

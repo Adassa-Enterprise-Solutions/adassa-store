@@ -68,7 +68,7 @@
     <section class="container">
         <a href="https://dpbennett.com.jm/">
             <ul>
-                <li style="list-style: none;">© {{ site.time | date: '%Y' }} {{ site.copyright }}</li>
+                <li>© {{ site.time | date: '%Y' }} {{ site.copyright }}</li>
             </ul>
         </a>
     </section>
@@ -77,25 +77,10 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
 <script type="module"
 src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.asset_version }}"></script>
-
-<script>
-if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register(
-            '{{ "/service-worker.js" | relative_url }}?v={{ site.asset_version }}',
-            {
-                updateViaCache: 'none'
-            }
-    )
-            .then(registration => {
-                console.log("PWA: Service Worker registered");
-
-                registration.update().catch(err => {
-                    console.warn("PWA: Service Worker update check failed", err);
-                });
-            })
-            .catch(err => {
-                console.error("PWA: registration failed", err);
-            });
-}
-</script>
+{% if page.permalink == "/account/" %}
+<script type="module"
+        src="{{ '/assets/js/firebase/account.js' | relative_url }}?v={{ site.asset_version }}"></script>
+{% endif %}
+<script type="module"
+        src="{{ '/assets/js/service-worker-registration.js' | relative_url }}?v={{ site.asset_version }}"></script>
 

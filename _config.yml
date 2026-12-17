@@ -13,7 +13,7 @@ title: ADASSA Store
 author: Desmond Bennett
 baseurl: ""
 url: https://store.adassa.com.jm
-asset_version: "20261214-1"
+asset_version: "20261217-1"
 
 # Social Links
 twitter_link: https://twitter.com/DPB_and_A
@@ -38,4 +38,19 @@ plugins:
 jekyll_admin:
   hidden_links:
     - configuration
-  homepage: "pages"  
+  homepage: "pages"
+
+
+# Exclude development backups, logs and local secrets from the site
+exclude:
+  - "*.bak"
+  - "**/*.bak"
+  - "firestore-debug.log"
+  - "**/firestore-debug.log"
+  - "firebase-debug.log"
+  - "firebase-debug.*.log"
+  - "functions/.secret.local"
+  - "functions"
+  - "rules-tests"
+  - "firebase.json"
+  - "firestore.rules"
