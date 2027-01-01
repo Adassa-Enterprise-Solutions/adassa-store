@@ -1,0 +1,350 @@
+---
+layout: default-layout
+title: Merchant Administration - ADASSA Store
+description: ADASSA Store administrator dashboard for merchant applications and merchant accounts.
+permalink: /merchant-admin/
+---
+
+<section class="admin-page container">
+
+    <div class="admin-heading">
+        <h1>Merchant Administration</h1>
+        <p>Review merchant applications, manage merchant accounts, and inspect administrative activity.</p>
+    </div>
+
+    <div id="adminStatus"
+         class="admin-status"
+         role="status"
+         aria-live="polite"
+         hidden></div>
+
+    <section id="adminLoading" class="admin-panel">
+        <p>Verifying administrator access...</p>
+    </section>
+
+    <section id="adminSignedOut" class="admin-panel" hidden>
+        <h2>Sign in required</h2>
+        <p>Please sign in with an authorized administrator account.</p>
+        <a class="btn btn-primary"
+           href="/account/?returnUrl=%2Fmerchant-admin%2F">
+            Sign In
+        </a>
+    </section>
+
+    <section id="adminAccessDenied" class="admin-panel" hidden>
+        <h2>Administrator access required</h2>
+        <p>
+            This account is not authorized to access the administration
+            dashboard. Contact an ADASSA Store administrator if you
+            believe this is an error.
+        </p>
+        <button id="adminAccessDeniedSignOut"
+                type="button"
+                class="btn btn-outline-secondary">
+            Sign Out
+        </button>
+    </section>
+
+    <section id="adminDashboard" hidden>
+
+        <div class="admin-toolbar">
+            <div>
+                <span class="admin-toolbar-label">Signed in as</span>
+                <strong id="adminAccountEmail"></strong>
+            </div>
+            <button id="adminSignOut"
+                    type="button"
+                    class="btn btn-outline-secondary">
+                Sign Out
+            </button>
+        </div>
+
+        <nav class="admin-tabs" aria-label="Administration sections">
+            <button type="button"
+                    class="admin-tab active"
+                    data-admin-tab="applications"
+                    aria-controls="adminApplications"
+                    aria-selected="true">
+                Applications
+            </button>
+            <button type="button"
+                    class="admin-tab"
+                    data-admin-tab="merchants"
+                    aria-controls="adminMerchants"
+                    aria-selected="false">
+                Merchants
+            </button>
+            <button type="button"
+                    class="admin-tab"
+                    data-admin-tab="audit"
+                    aria-controls="adminAudit"
+                    aria-selected="false">
+                Audit History
+            </button>
+        </nav>
+
+        <!-- APPLICATION MANAGEMENT -->
+
+        <section id="adminApplications"
+                 class="admin-section"
+                 aria-labelledby="adminApplicationsHeading">
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2 id="adminApplicationsHeading">Merchant Applications</h2>
+                    <p>Review and process submitted merchant applications.</p>
+                </div>
+
+                <div class="admin-filter">
+                    <label for="applicationStatusFilter">Application status</label>
+                    <select id="applicationStatusFilter" class="form-control">
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="applicationList"
+                 class="admin-record-list"
+                 aria-live="polite"></div>
+
+            <div class="admin-pagination">
+                <button id="applicationPrevious"
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        disabled>
+                    Previous
+                </button>
+                <span id="applicationPageInfo">Page 1</span>
+                <button id="applicationNext"
+                        type="button"
+                        class="btn btn-outline-primary"
+                        disabled>
+                    Next
+                </button>
+            </div>
+
+            <section id="applicationDetail"
+                     class="admin-detail-panel"
+                     aria-labelledby="applicationDetailHeading"
+                     hidden>
+                <div class="admin-detail-heading">
+                    <h3 id="applicationDetailHeading">Application Details</h3>
+                    <button id="closeApplicationDetail"
+                            type="button"
+                            class="btn btn-sm btn-outline-secondary">
+                        Close
+                    </button>
+                </div>
+
+                <div id="applicationDetailContent"
+                     class="admin-detail-content"></div>
+
+                <div id="applicationReviewActions"
+                     class="admin-action-panel"
+                     hidden>
+                    <h4>Review Application</h4>
+
+                    <div class="form-group">
+                        <label for="applicationRejectionReason">
+                            Rejection reason
+                            <span class="admin-optional">(required when rejecting)</span>
+                        </label>
+                        <textarea id="applicationRejectionReason"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="1000"
+                                  placeholder="Explain why this application is being rejected..."
+                        ></textarea>
+                    </div>
+
+                    <div class="admin-action-buttons">
+                        <button id="approveApplication"
+                                type="button"
+                                class="btn btn-success">
+                            Approve Application
+                        </button>
+                        <button id="rejectApplication"
+                                type="button"
+                                class="btn btn-danger">
+                            Reject Application
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- MERCHANT MANAGEMENT -->
+
+        <section id="adminMerchants"
+                 class="admin-section"
+                 aria-labelledby="adminMerchantsHeading"
+                 hidden>
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2 id="adminMerchantsHeading">Merchant Accounts</h2>
+                    <p>Inspect merchant accounts and manage their status.</p>
+                </div>
+
+                <div class="admin-filter">
+                    <label for="merchantStatusFilter">Merchant status</label>
+                    <select id="merchantStatusFilter" class="form-control">
+                        <option value="active">Active</option>
+                        <option value="suspended">Suspended</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="merchantList"
+                 class="admin-record-list"
+                 aria-live="polite"></div>
+
+            <div class="admin-pagination">
+                <button id="merchantPrevious"
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        disabled>
+                    Previous
+                </button>
+                <span id="merchantPageInfo">Page 1</span>
+                <button id="merchantNext"
+                        type="button"
+                        class="btn btn-outline-primary"
+                        disabled>
+                    Next
+                </button>
+            </div>
+
+            <section id="merchantDetail"
+                     class="admin-detail-panel"
+                     aria-labelledby="merchantDetailHeading"
+                     hidden>
+                <div class="admin-detail-heading">
+                    <h3 id="merchantDetailHeading">Merchant Details</h3>
+                    <button id="closeMerchantDetail"
+                            type="button"
+                            class="btn btn-sm btn-outline-secondary">
+                        Close
+                    </button>
+                </div>
+
+                <div id="merchantDetailContent"
+                     class="admin-detail-content"></div>
+
+                <div id="merchantStatusActions"
+                     class="admin-action-panel"
+                     hidden>
+                    <h4>Update Merchant Status</h4>
+
+                    <div class="form-group">
+                        <label for="merchantStatusReason">
+                            Reason <span class="admin-required">(required)</span>
+                        </label>
+                        <textarea id="merchantStatusReason"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="1000"
+                                  placeholder="Enter the reason for this status change..."
+                                  required></textarea>
+                    </div>
+
+                    <div class="admin-action-buttons">
+                        <button id="suspendMerchant"
+                                type="button"
+                                class="btn btn-danger">
+                            Suspend Merchant
+                        </button>
+                        <button id="reactivateMerchant"
+                                type="button"
+                                class="btn btn-success">
+                            Reactivate Merchant
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- AUDIT HISTORY -->
+
+        <section id="adminAudit"
+                 class="admin-section"
+                 aria-labelledby="adminAuditHeading"
+                 hidden>
+
+            <div class="admin-section-heading">
+                <div>
+                    <h2 id="adminAuditHeading">Administrative Audit History</h2>
+                    <p>Review recorded administrative actions and status changes.</p>
+                </div>
+            </div>
+
+            <div class="admin-audit-filters">
+                <div class="form-group">
+                    <label for="auditActionFilter">Action</label>
+                    <select id="auditActionFilter" class="form-control">
+                        <option value="">All actions</option>
+                        <option value="merchant_application_approved">Application approved</option>
+                        <option value="merchant_application_rejected">Application rejected</option>
+                        <option value="merchant_suspended">Merchant suspended</option>
+                        <option value="merchant_reactivated">Merchant reactivated</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="auditTargetTypeFilter">Target type</label>
+                    <select id="auditTargetTypeFilter" class="form-control">
+                        <option value="">All target types</option>
+                        <option value="merchantApplication">Merchant application</option>
+                        <option value="merchant">Merchant</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="auditTargetIdFilter">Target ID</label>
+                    <input id="auditTargetIdFilter"
+                           type="text"
+                           class="form-control"
+                           maxlength="150"
+                           placeholder="Exact target ID">
+                </div>
+
+                <div class="admin-audit-filter-actions">
+                    <button id="applyAuditFilters"
+                            type="button"
+                            class="btn btn-primary">
+                        Apply Filters
+                    </button>
+                    <button id="clearAuditFilters"
+                            type="button"
+                            class="btn btn-outline-secondary">
+                        Clear
+                    </button>
+                </div>
+            </div>
+
+            <div id="auditList"
+                 class="admin-record-list"
+                 aria-live="polite"></div>
+
+            <div class="admin-pagination">
+                <button id="auditPrevious"
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        disabled>
+                    Previous
+                </button>
+                <span id="auditPageInfo">Page 1</span>
+                <button id="auditNext"
+                        type="button"
+                        class="btn btn-outline-primary"
+                        disabled>
+                    Next
+                </button>
+            </div>
+        </section>
+
+    </section>
+
+</section>

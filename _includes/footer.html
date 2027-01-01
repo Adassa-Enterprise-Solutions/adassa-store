@@ -81,6 +81,14 @@ src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.asset_version }}"></scr
 <script type="module"
         src="{{ '/assets/js/firebase/account.js' | relative_url }}?v={{ site.asset_version }}"></script>
 {% endif %}
+{% if page.permalink == "/merchant/apply/" %}
+<script type="module"
+        src="{{ '/assets/js/firebase/merchant-application.js' | relative_url }}?v={{ site.asset_version }}"></script>
+{% endif %}
+{% if page.permalink == "/merchant-admin/" %}
+<script type="module"
+        src="{{ '/assets/js/firebase/admin-merchant-dashboard.js' | relative_url }}?v={{ site.asset_version }}"></script>
+{% endif %}
 <script type="module"
         src="{{ '/assets/js/service-worker-registration.js' | relative_url }}?v={{ site.asset_version }}"></script>
 
