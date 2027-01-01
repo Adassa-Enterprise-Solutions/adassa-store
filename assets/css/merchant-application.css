@@ -1,0 +1,179 @@
+.merchant-page {
+    min-height: 55vh;
+    padding: 48px 16px 64px;
+    font-size: 16px;
+}
+
+.merchant-heading {
+    max-width: 760px;
+    margin: 0 auto 32px;
+    text-align: center;
+}
+
+.merchant-heading h1 {
+    color: darkblue;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+.merchant-heading p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.merchant-panel {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto 24px;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+.merchant-panel h2 {
+    margin-bottom: 18px;
+    color: darkblue;
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.merchant-panel p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.merchant-form-heading {
+    margin-bottom: 28px;
+}
+
+.merchant-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+}
+
+.merchant-panel label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.merchant-panel .form-group {
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+.merchant-panel .form-control {
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.merchant-panel textarea.form-control {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.merchant-full-width {
+    grid-column: 1 / -1;
+}
+
+.merchant-form-actions {
+    margin-top: 8px;
+}
+
+.merchant-form-actions .btn,
+.merchant-panel > .btn {
+    min-height: 46px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.merchant-status {
+    max-width: 850px;
+    margin: 0 auto 24px;
+    padding: 14px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.merchant-status[data-state="error"] {
+    color: #842029;
+    background: #f8d7da;
+    border-color: #f5c2c7;
+}
+
+.merchant-status[data-state="success"] {
+    color: #0f5132;
+    background: #d1e7dd;
+    border-color: #badbcc;
+}
+
+.merchant-status[data-state="info"] {
+    color: #084298;
+    background: #cfe2ff;
+    border-color: #b6d4fe;
+}
+
+.merchant-application-item {
+    margin-top: 16px;
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.merchant-application-item h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.merchant-application-item p {
+    margin-bottom: 8px;
+}
+
+.merchant-application-item p:last-child {
+    margin-bottom: 0;
+}
+
+.merchant-application-status {
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.merchant-secondary-link {
+    margin-top: 20px;
+}
+
+@media (max-width: 576px) {
+    .merchant-page {
+        padding: 32px 16px;
+    }
+
+    .merchant-heading h1 {
+        font-size: 28px;
+    }
+
+    .merchant-panel {
+        padding: 24px;
+    }
+
+    .merchant-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .merchant-full-width {
+        grid-column: auto;
+    }
+}

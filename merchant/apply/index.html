@@ -1,0 +1,224 @@
+---
+layout: default-layout
+title: Become a Merchant - ADASSA Store
+description: Apply to become an ADASSA Store merchant.
+permalink: /merchant/apply/
+---
+
+<section class="merchant-page container">
+
+    <div class="merchant-heading">
+        <h1>Become an ADASSA Store Merchant</h1>
+        <p>
+            Join ADASSA Store and introduce your business and products
+            to our customers.
+        </p>
+    </div>
+
+    <div id="merchantStatus"
+         class="merchant-status"
+         role="status"
+         aria-live="polite"
+         hidden></div>
+
+    <section id="merchantLoading" class="merchant-panel">
+        <p>Checking your account...</p>
+    </section>
+
+    <section id="merchantSignedOut" class="merchant-panel" hidden>
+        <h2>Sign in to continue</h2>
+        <p>
+            You must have an ADASSA Store account before applying
+            to become a merchant.
+        </p>
+        <a class="btn btn-primary"
+           href="/account/?returnUrl=%2Fmerchant%2Fapply%2F">
+            Sign In or Create an Account
+        </a>
+    </section>
+
+    <section id="merchantUnverified" class="merchant-panel" hidden>
+        <h2>Verify your email address</h2>
+        <p>
+            Your email address must be verified before you can submit
+            a merchant application.
+        </p>
+        <p>
+            Signed in as: <strong id="merchantAccountEmail"></strong>
+        </p>
+        <button id="merchantRefreshVerification"
+                type="button"
+                class="btn btn-primary">
+            I've Verified My Email
+        </button>
+        <p class="merchant-secondary-link">
+            Need help? Visit your <a href="/account/">account page</a>.
+        </p>
+    </section>
+
+    <section id="merchantApplicationArea" hidden>
+
+        <section id="merchantApplicationHistory"
+                 class="merchant-panel"
+                 aria-labelledby="merchantHistoryHeading"
+                 hidden>
+            <h2 id="merchantHistoryHeading">Your Applications</h2>
+            <div id="merchantApplicationList"></div>
+        </section>
+
+        <section id="merchantApproved" class="merchant-panel" hidden>
+            <h2>Your merchant application is approved</h2>
+            <p>
+                Congratulations! Your merchant application has been
+                approved. Your ADASSA Store merchant account is active.
+            </p>
+        </section>
+
+        <section id="merchantApplicationFormPanel"
+                 class="merchant-panel"
+                 hidden>
+
+            <div class="merchant-form-heading">
+                <h2>Merchant Application</h2>
+                <p>
+                    Complete the information below. Fields marked
+                    with an asterisk (*) are required.
+                </p>
+            </div>
+
+            <form id="merchantApplicationForm">
+
+                <div class="merchant-form-grid">
+
+                    <div class="form-group">
+                        <label for="businessName">Business name *</label>
+                        <input id="businessName"
+                               name="businessName"
+                               type="text"
+                               class="form-control"
+                               maxlength="120"
+                               autocomplete="organization"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tradingName">Trading name</label>
+                        <input id="tradingName"
+                               name="tradingName"
+                               type="text"
+                               class="form-control"
+                               maxlength="120">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessType">Business type *</label>
+                        <select id="businessType"
+                                name="businessType"
+                                class="form-control"
+                                required>
+                            <option value="">Select business type</option>
+                            <option value="Sole trader">Sole trader</option>
+                            <option value="Partnership">Partnership</option>
+                            <option value="Limited company">Limited company</option>
+                            <option value="Cooperative">Cooperative</option>
+                            <option value="Non-profit">Non-profit</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactName">Contact person's name *</label>
+                        <input id="contactName"
+                               name="contactName"
+                               type="text"
+                               class="form-control"
+                               maxlength="120"
+                               autocomplete="name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactEmail">Contact email *</label>
+                        <input id="contactEmail"
+                               name="contactEmail"
+                               type="email"
+                               class="form-control"
+                               maxlength="254"
+                               autocomplete="email"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactPhone">Contact phone *</label>
+                        <input id="contactPhone"
+                               name="contactPhone"
+                               type="tel"
+                               class="form-control"
+                               maxlength="40"
+                               autocomplete="tel"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country *</label>
+                        <input id="country"
+                               name="country"
+                               type="text"
+                               class="form-control"
+                               maxlength="80"
+                               autocomplete="country-name"
+                               value="Jamaica"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parish">Parish / State / Province</label>
+                        <input id="parish"
+                               name="parish"
+                               type="text"
+                               class="form-control"
+                               maxlength="80"
+                               autocomplete="address-level1">
+                    </div>
+
+                    <div class="form-group merchant-full-width">
+                        <label for="businessAddress">Business address</label>
+                        <input id="businessAddress"
+                               name="businessAddress"
+                               type="text"
+                               class="form-control"
+                               maxlength="300"
+                               autocomplete="street-address">
+                    </div>
+
+                    <div class="form-group merchant-full-width">
+                        <label for="businessDescription">
+                            Describe your business *
+                        </label>
+                        <textarea id="businessDescription"
+                                  name="businessDescription"
+                                  class="form-control"
+                                  rows="5"
+                                  maxlength="2000"
+                                  required></textarea>
+                        <small class="form-text text-muted">
+                            Maximum 2,000 characters.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="merchant-form-actions">
+                    <button id="merchantSubmitButton"
+                            type="submit"
+                            class="btn btn-primary">
+                        Submit Application
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+    </section>
+
+</section>

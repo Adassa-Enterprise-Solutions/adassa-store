@@ -143,6 +143,14 @@
     <link rel="stylesheet"
           href="{{ '/assets/css/account.css' | relative_url }}?v={{ site.asset_version }}">
     {% endif %}
+    {% if page.permalink == "/merchant/apply/" %}
+    <link rel="stylesheet"
+          href="{{ '/assets/css/merchant-application.css' | relative_url }}?v={{ site.asset_version }}">
+    {% endif %}
+    {% if page.permalink == "/merchant-admin/" %}
+    <link rel="stylesheet"
+          href="{{ '/assets/css/admin-merchant-dashboard.css' | relative_url }}?v={{ site.asset_version }}">
+    {% endif %}
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-78KB23629K"></script>
     <script nonce="{{ csp_nonce }}">

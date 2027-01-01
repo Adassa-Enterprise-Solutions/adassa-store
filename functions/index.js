@@ -1,8 +1,24 @@
 
-const {onRequest} = require("firebase-functions/v2/https");
+const {onRequest, onCall, HttpsError} = require("firebase-functions/v2/https");
 const {defineSecret} = require("firebase-functions/params");
 
 const {searchEbayProducts} = require("./ebay-search");
+
+const {initializeApp, getApps} = require("firebase-admin/app");
+const {getFirestore} = require("firebase-admin/firestore");
+
+const {
+    createMerchantManagementService
+} = require("./merchant-management-service");
+
+const adminApp = getApps().length > 0
+    ? getApps()[0]
+    : initializeApp();
+
+const merchantManagementService = createMerchantManagementService({
+    db: getFirestore(adminApp)
+});
+
 
 const EBAY_CLIENT_ID = defineSecret("EBAY_CLIENT_ID");
 const EBAY_CLIENT_SECRET = defineSecret("EBAY_CLIENT_SECRET");
@@ -129,4 +145,260 @@ exports.searchProducts = onRequest(
         });
     }
 }
+);
+
+/**
+ * Submit a merchant application.
+ *
+ * Requires an authenticated user with a verified email address.
+ * Application data is validated and persisted by the merchant service.
+ */
+exports.submitMerchantApplication = onCall(
+    {
+        region: "us-east1",
+        cors: ALLOWED_ORIGINS,
+        maxInstances: 5
+    },
+    async request => {
+        try {
+            return await merchantManagementService
+                .submitMerchantApplication(request.data, request.auth);
+
+        } catch (error) {
+            const allowedCodes = [
+                "unauthenticated",
+                "permission-denied",
+                "invalid-argument",
+                "already-exists",
+                "failed-precondition"
+            ];
+
+            if (allowedCodes.includes(error.code)) {
+                throw new HttpsError(error.code, error.message);
+            }
+
+            console.error(
+                "ADASSA Store merchant application submission failed:",
+                error.message
+            );
+
+            throw new HttpsError(
+                "internal",
+                "Your application could not be submitted. Please try again later."
+            );
+        }
+    }
+);
+
+/**
+ * List merchant applications for the protected administrator review queue.
+ *
+ * Requires an administrator with the trusted admin custom claim.
+ * Application records are retrieved through the Admin SDK and are never
+ * exposed through unrestricted browser Firestore access.
+ */
+exports.listMerchantApplications = onCall(
+    {
+        region: "us-east1",
+        cors: ALLOWED_ORIGINS,
+        maxInstances: 5
+    },
+    async request => {
+        try {
+            return await merchantManagementService
+                .listMerchantApplications(request.data, request.auth);
+
+        } catch (error) {
+            const allowedCodes = [
+                "unauthenticated",
+                "permission-denied",
+                "invalid-argument",
+                "failed-precondition"
+            ];
+
+            if (allowedCodes.includes(error.code)) {
+                throw new HttpsError(error.code, error.message);
+            }
+
+            console.error(
+                "ADASSA Store merchant application listing failed:",
+                error.message
+            );
+
+            throw new HttpsError(
+                "internal",
+                "Merchant applications could not be retrieved. Please try again later."
+            );
+        }
+    }
+);
+
+/**
+ * List merchant profiles for the protected administrator dashboard.
+ *
+ * Requires an administrator with the trusted admin custom claim.
+ */
+exports.listMerchants = onCall(
+    {
+        region: "us-east1",
+        cors: ALLOWED_ORIGINS,
+        maxInstances: 5
+    },
+    async request => {
+        try {
+            return await merchantManagementService
+                .listMerchants(request.data, request.auth);
+
+        } catch (error) {
+            const allowedCodes = [
+                "unauthenticated",
+                "permission-denied",
+                "invalid-argument",
+                "failed-precondition"
+            ];
+
+            if (allowedCodes.includes(error.code)) {
+                throw new HttpsError(error.code, error.message);
+            }
+
+            console.error(
+                "ADASSA Store merchant listing failed:",
+                error.message
+            );
+
+            throw new HttpsError(
+                "internal",
+                "Merchants could not be retrieved. Please try again later."
+            );
+        }
+    }
+);
+
+/**
+ * List administrator audit history.
+ *
+ * Requires an administrator with the trusted admin custom claim.
+ * Audit records are retrieved through the Admin SDK and remain inaccessible
+ * to browser clients through direct Firestore access.
+ */
+exports.listAdminAuditLogs = onCall(
+    {
+        region: "us-east1",
+        cors: ALLOWED_ORIGINS,
+        maxInstances: 5
+    },
+    async request => {
+        try {
+            return await merchantManagementService
+                .listAdminAuditLogs(request.data, request.auth);
+
+        } catch (error) {
+            const allowedCodes = [
+                "unauthenticated",
+                "permission-denied",
+                "invalid-argument",
+                "failed-precondition"
+            ];
+
+            if (allowedCodes.includes(error.code)) {
+                throw new HttpsError(error.code, error.message);
+            }
+
+            console.error(
+                "ADASSA Store audit listing failed:",
+                error.message
+            );
+
+            throw new HttpsError(
+                "internal",
+                "Audit history could not be retrieved. Please try again later."
+            );
+        }
+    }
+);
+
+/**
+ * Update a merchant's operational status.
+ *
+ * Requires an administrator with the trusted admin custom claim.
+ * Suspension and reactivation are performed atomically with audit logging.
+ */
+exports.updateMerchantStatus = onCall(
+    {
+        region: "us-east1",
+        cors: ALLOWED_ORIGINS,
+        maxInstances: 5
+    },
+    async request => {
+        try {
+            return await merchantManagementService
+                .updateMerchantStatus(request.data, request.auth);
+
+        } catch (error) {
+            const allowedCodes = [
+                "unauthenticated",
+                "permission-denied",
+                "invalid-argument",
+                "not-found",
+                "failed-precondition"
+            ];
+
+            if (allowedCodes.includes(error.code)) {
+                throw new HttpsError(error.code, error.message);
+            }
+
+            console.error(
+                "ADASSA Store merchant status update failed:",
+                error.message
+            );
+
+            throw new HttpsError(
+                "internal",
+                "The merchant status could not be updated. Please try again later."
+            );
+        }
+    }
+);
+
+/**
+ * Review a merchant application.
+ *
+ * Requires an administrator with the trusted admin custom claim.
+ * Approval or rejection is performed atomically by the merchant service.
+ */
+exports.reviewMerchantApplication = onCall(
+    {
+        region: "us-east1",
+        cors: ALLOWED_ORIGINS,
+        maxInstances: 5
+    },
+    async request => {
+        try {
+            return await merchantManagementService
+                .reviewMerchantApplication(request.data, request.auth);
+
+        } catch (error) {
+            const allowedCodes = [
+                "unauthenticated",
+                "permission-denied",
+                "invalid-argument",
+                "not-found",
+                "failed-precondition"
+            ];
+
+            if (allowedCodes.includes(error.code)) {
+                throw new HttpsError(error.code, error.message);
+            }
+
+            console.error(
+                "ADASSA Store merchant application review failed:",
+                error.message
+            );
+
+            throw new HttpsError(
+                "internal",
+                "The application could not be reviewed. Please try again later."
+            );
+        }
+    }
 );

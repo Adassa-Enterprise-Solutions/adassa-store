@@ -3,6 +3,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // --------------------------------------------------
+    // Existing customer Search History
+    // --------------------------------------------------
+
     match /users/{uid}/searchHistory/{searchId} {
 
       function isOwner() {
@@ -31,6 +35,66 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if isOwner();
     }
+
+    // --------------------------------------------------
+    // Phase 2: Merchant applications
+    // --------------------------------------------------
+
+    match /merchantApplications/{applicationId} {
+
+      function isVerifiedApplicant() {
+        return request.auth != null
+          && request.auth.token.email_verified == true;
+      }
+
+      // Firestore rules are not filters.
+      // Queries must constrain applicantUid to the caller's UID.
+      allow get, list: if isVerifiedApplicant()
+        && resource.data.applicantUid == request.auth.uid;
+
+      // Application creation and all status changes must go
+      // through trusted Cloud Functions.
+      allow create, update, delete: if false;
+    }
+
+    // --------------------------------------------------
+    // Phase 2: Approved merchant profiles
+    // --------------------------------------------------
+
+    match /merchants/{merchantId} {
+
+      function isVerifiedMerchantOwner() {
+        return request.auth != null
+          && request.auth.token.email_verified == true
+          && resource.data.ownerUid == request.auth.uid
+          && merchantId == request.auth.uid;
+      }
+
+      // Owners can read their own profile, including its
+      // current active or suspended status.
+      allow get: if isVerifiedMerchantOwner();
+
+      // Merchant profiles are retrieved by document ID.
+      allow list: if false;
+
+      // Creation and modifications are server-side only.
+      allow create, update, delete: if false;
+    }
+
+    // --------------------------------------------------
+    // Phase 2: Administrative audit logs
+    // --------------------------------------------------
+
+    match /adminAuditLogs/{logId} {
+
+      // Audit records are accessible only through trusted
+      // server-side administrative operations.
+      allow read, write: if false;
+    }
+
+    // --------------------------------------------------
+    // Default deny
+    // --------------------------------------------------
 
     match /{document=**} {
       allow read, write: if false;
